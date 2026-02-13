@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background: linear-gradient(-45deg,#ff4e50,#fc913a,#f857a6,#ff6b81);
+    background-size:400% 400%;
+    animation:bg 10s infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+#message{
+    font-size:1.5rem;
+    margin-bottom:30px;
+    min-height:40px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e50;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6ea;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* ================= PROPOSAL PAGE ================= */
+
+#proposalPage{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.proposalBox{
+    background:white;
+    padding:30px;
+    width:320px;
+    border-radius:25px;
+    text-align:center;
+    animation:zoom 0.6s ease;
+    position:relative;
+}
+
+@keyframes zoom{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.couple{
+    font-size:60px;
+    animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.proposalBox h2{
+    color:#ff4e50;
+    margin:15px 0;
+}
+
+.proposalBox p{
+    font-size:1rem;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.yes{
+    background:#ff4e50;
+    color:white;
+}
+
+.no{
+    background:#ccc;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    h1{font-size:2rem;}
+    #message{font-size:1.2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 Happy Valentine's Day 💖</h1>
+    <div id="message"></div>
+    <button onclick="openProposal()">Click for Surprise 💌</button>
+</div>
+
+<!-- PROPOSAL PAGE -->
+<div id="proposalPage">
+    <div class="proposalBox">
+        <div class="couple">👦💍👧</div>
+        <h2>Will You Be Mine?</h2>
+        <p>You are my today, tomorrow & forever ❤️</p>
+        <div class="buttons">
+            <button class="yes" onclick="acceptLove()">Yes ❤️</button>
+            <button class="no">No 🙈</button>
+        </div>
+    </div>
+</div>
+
+<!-- Romantic Music -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Typing Effect
+const text = "You make my world brighter every day 😊";
+let i = 0;
+
+function typing(){
+    if(i < text.length){
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing,80);
+    }
+}
+typing();
+
+// Hearts Generator
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = Math.random()*20+15+"px";
+    heart.style.animationDuration = Math.random()*3+3+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Open Proposal Page
+function openProposal(){
+    document.getElementById("proposalPage").style.display = "flex";
+    document.getElementById("music").play();
+}
+
+// Accept Love
+function acceptLove(){
+    document.querySelector(".proposalBox").innerHTML = `
+        <h2>💞 She Said YES! 💞</h2>
+        <p>Love locked forever 🔐❤️</p>
+        <div style="font-size:50px;">💑💖</div>
+    `;
+}
+
+// No Button Escape 😄
+document.addEventListener("mouseover", function(e){
+    if(e.target.classList.contains("no")){
+        e.target.style.position = "absolute";
+        e.target.style.left = Math.random()*200+"px";
+        e.target.style.top = Math.random()*200+"px";
+    }
+});
+</script>
+
+</body>
+</html>
